@@ -13,7 +13,26 @@ app.get('/', (req, res) => {
 
 
 app.get('/profil', (req, res) => {
-    res.render('biodata')
+    let namaLengkap = 'Aji Kowiyu'
+    let dataKaryawan = [
+        {
+            id:1,
+            nama: 'naruto'
+        },
+        {
+            id:2,
+            nama: 'sakura'
+        },
+        {
+            id:3,
+            nama: 'sasuke'
+        },
+    ]
+
+    res.render('biodata', {
+        techleadNama: namaLengkap,
+        staff: dataKaryawan,
+    })
 })
 
 

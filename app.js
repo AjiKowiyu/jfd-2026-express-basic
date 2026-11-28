@@ -1,1 +1,6 @@
 console.log('Halo ini adalah file app.js')
+console.log('Halo ini adalah file app.js')
+console.log('Halo ini adalah file app.js')
+console.log('Halo ini adalah file app.js')
+console.log('Halo ini adalah file app.js')
+console.log('Halo ini adalah file app.js')

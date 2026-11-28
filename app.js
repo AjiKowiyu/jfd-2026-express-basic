@@ -3,13 +3,17 @@ const app = express()
 const port = 3000
 
 
+app.set('view engine', 'ejs')       //setting penggunaan template engine untuk express
+app.set('views', './views_html')    //setting penggunaan folder untuk menyimpan file .ejs
+
+
 app.get('/', (req, res) => {
-    res.send('<h1>Hello World!</h1>')
+    res.render('beranda')
 })
 
 
 app.get('/profil', (req, res) => {
-    res.send('<h1>Ini adalah profil Aji Kowiyu!</h1>')
+    res.render('biodata')
 })
 
 

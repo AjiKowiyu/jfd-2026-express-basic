@@ -1,0 +1,1 @@
+console.log('Halo ini adalah file app.js')

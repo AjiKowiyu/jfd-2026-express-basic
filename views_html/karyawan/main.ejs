@@ -1,0 +1,20 @@
+<h1>Data Karyawan PT Konoha Raya</h1>
+<hr>
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nama</th>
+            <th>NIK</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% for( let i = 0; i < data_karyawan.length; i++ ) { %>
+            <tr>
+                <td style="padding: 3px;"><%= i+1 %></td>
+                <td><%= data_karyawan[i].nama %></td>
+                <td><%= data_karyawan[i].nik %></td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>

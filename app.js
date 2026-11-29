@@ -1,6 +1,8 @@
 const express = require('express');
 const app = express()
 const port = 3000
+const moment = require('moment')
+moment.locale('id')
 const mysql = require('mysql2')
 const database = mysql.createConnection({
     host: 'localhost',
@@ -58,19 +60,29 @@ function ambilData_karyawan() {
 
 
 app.get('/karyawan', async (req, res)=>{
-    // mengambil data karyawan dari mysql
-    // koneksi ke mysql pakai mysql2
-    // jalankan script select....
-
-    // asynchronous = mengeksekusi script yg dianggap lebih ringan duluan
-    // dianggap lebih berat
-    // paksa si js supaya selesain penarikan data dari mysql
-
-    // setelah datanya dapat, dimasukkan ke variabel
-    // variabelnya dikirim ke ejs
-    // dianggap lebih ringan
     res.render('karyawan/main', {
         data_karyawan: await ambilData_karyawan()
+    })
+})
+
+
+function ambilData_1karyawan() {
+    return new Promise( function(resolve, reject) {
+        database.query("SELECT * FROM karyawan WHERE id = 2", function(errorSQL, hasil) {
+            if (errorSQL) {
+                throw reject(errorSQL)
+            }
+            resolve(hasil)
+        })
+    })
+    database.end()
+}
+
+
+app.get('/karyawan/detail', async (req,res)=>{
+    res.render('karyawan/profil', {
+        data_karyawan: await ambilData_1karyawan(),
+        moment: moment
     })
 })
 

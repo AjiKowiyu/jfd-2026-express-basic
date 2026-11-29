@@ -66,9 +66,9 @@ app.get('/karyawan', async (req, res)=>{
 })
 
 
-function ambilData_1karyawan() {
+function ambilData_1karyawan(id_kry) {
     return new Promise( function(resolve, reject) {
-        database.query("SELECT * FROM karyawan WHERE id = 2", function(errorSQL, hasil) {
+        database.query(`SELECT * FROM karyawan WHERE id = ${id_kry}`, function(errorSQL, hasil) {
             if (errorSQL) {
                 throw reject(errorSQL)
             }
@@ -79,9 +79,17 @@ function ambilData_1karyawan() {
 }
 
 
-app.get('/karyawan/detail', async (req,res)=>{
+app.get('/karyawan/detail/:id_kry', async (req,res)=>{
+    let id_kry = req.params.id_kry
+
+    // cek jika id_kry bukan angka
+    if (isNaN(id_kry)) {
+        res.send('<h1>404, parameter tidak dikenali</h1>')
+        return
+    }
+
     res.render('karyawan/profil', {
-        data_karyawan: await ambilData_1karyawan(),
+        data_karyawan: await ambilData_1karyawan(id_kry),
         moment: moment
     })
 })

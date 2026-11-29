@@ -67,8 +67,14 @@ app.get('/karyawan', async (req, res)=>{
 
 
 function ambilData_1karyawan(id_kry) {
+    let syntaxSQL = mysql.format(
+        `SELECT * FROM karyawan 
+        WHERE id = ?`,
+        [id_kry]
+    )
+
     return new Promise( function(resolve, reject) {
-        database.query(`SELECT * FROM karyawan WHERE id = ${id_kry}`, function(errorSQL, hasil) {
+        database.query(syntaxSQL, function(errorSQL, hasil) {
             if (errorSQL) {
                 throw reject(errorSQL)
             }

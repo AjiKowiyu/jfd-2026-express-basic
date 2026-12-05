@@ -151,6 +151,50 @@ app.post('/karyawan/proses-insert', async (req,res)=>{
 })
 
 
+app.get('/karyawan/hapus/:id_kry', async (req, res)=>{
+    let id_kry = req.params.id_kry
+
+    // cek jika id_kry bukan angka/number
+    if (isNaN(id_kry)) {
+        res.send('<h1>404, parameter tidak dikenali</h1>')
+        return
+    }
+
+    // jika id_kry adalah angka/number
+    try {
+        // proses hapus
+        let proses_hapus = await hapus_1karyawan(id_kry)
+        if (proses_hapus.affectedRows) {
+            let msg = `Berhasil hapus karyawan`
+            res.redirect(`/karyawan?notif=${msg}`)
+        }
+    } catch (error) {
+        console.log(error)
+        res.send('500, Internal Server Error')
+    }
+})
+
+
+function hapus_1karyawan(id_kry) {
+    let syntaxSQL = mysql.format(
+        `DELETE FROM karyawan 
+        WHERE id = ?`,
+        [id_kry]
+    )
+
+    return new Promise( function(resolve, reject) {
+        database.query(syntaxSQL, function(errorSQL, hasil) {
+            if (errorSQL) {
+                throw reject(errorSQL)
+            }
+            resolve(hasil)
+        })
+    })
+    database.end()
+}
+
+
+
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`)
 })

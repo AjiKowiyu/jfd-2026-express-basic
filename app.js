@@ -3,14 +3,6 @@ const app = express()
 const port = 3000
 const moment = require('moment')
 moment.locale('id')
-const mysql = require('mysql2')
-const database = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: '',
-    database: 'jfd_batch60'
-})
-database.connect()
 
 let m_karyawan      = require('./models/m_karyawan')
 let m_jabatan       = require('./models/m_jabatan')

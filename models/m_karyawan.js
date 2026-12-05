@@ -1,26 +1,12 @@
 const mysql = require('mysql2')
-const database = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: '',
-    database: 'jfd_batch60'
-})
-database.connect()
-
-
+let configdb = require('../config/database')
+let eksekusi = configdb.eksekusi
 
 
 module.exports = 
 {
     ambilData_karyawan: function () {
-        return new Promise( function(resolve, reject) {
-            database.query("SELECT * FROM karyawan", function(errorSQL, hasil) {
-                if (errorSQL) {
-                    throw reject(errorSQL)
-                }
-                resolve(hasil)
-            })
-        })
+        return eksekusi("SELECT * FROM karyawan")
     },
 
 
@@ -39,15 +25,7 @@ module.exports =
             WHERE karyawan.id = ?;`,
             [id_kry]
         )
-    
-        return new Promise( function(resolve, reject) {
-            database.query(syntaxSQL, function(errorSQL, hasil) {
-                if (errorSQL) {
-                    throw reject(errorSQL)
-                }
-                resolve(hasil)
-            })
-        })
+        return eksekusi(syntaxSQL)
     },
 
 
@@ -67,15 +45,7 @@ module.exports =
                 agama_id        : req.body.add_agama,
             }]
         )
-
-        return new Promise( function(resolve, reject) {
-            database.query(syntaxSQL, function(errorSQL, hasil) {
-                if (errorSQL) {
-                    throw reject(errorSQL)
-                }
-                resolve(hasil)
-            })
-        })
+        return eksekusi(syntaxSQL)
     },
 
 
@@ -86,15 +56,7 @@ module.exports =
             WHERE id = ?`,
             [id_kry]
         )
-
-        return new Promise( function(resolve, reject) {
-            database.query(syntaxSQL, function(errorSQL, hasil) {
-                if (errorSQL) {
-                    throw reject(errorSQL)
-                }
-                resolve(hasil)
-            })
-        })
+        return eksekusi(syntaxSQL)
     }
 
 

@@ -70,8 +70,16 @@ app.get('/karyawan', async (req, res)=>{
 
 function ambilData_1karyawan(id_kry) {
     let syntaxSQL = mysql.format(
-        `SELECT * FROM karyawan 
-        WHERE id = ?`,
+        `SELECT
+            karyawan.*,
+            jabatan.nama as jabatan_nama,
+            departemen.nama as section_nama,
+            agama.nama as agama_nama
+        FROM karyawan
+        LEFT JOIN jabatan ON jabatan.id = karyawan.jabatan_id
+        LEFT JOIN departemen ON departemen.id = karyawan.section_id
+        LEFT JOIN agama ON agama.id = karyawan.agama_id
+        WHERE karyawan.id = ?;`,
         [id_kry]
     )
 

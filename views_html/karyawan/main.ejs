@@ -37,3 +37,11 @@
         <% } %>
     </tbody>
 </table>
+
+
+
+<script>
+    <% if (req.query.notif) { %>
+        alert('<%= req.query.notif %>')
+    <% } %>
+</script>

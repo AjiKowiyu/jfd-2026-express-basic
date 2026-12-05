@@ -62,7 +62,8 @@ function ambilData_karyawan() {
 
 app.get('/karyawan', async (req, res)=>{
     res.render('karyawan/main', {
-        data_karyawan: await ambilData_karyawan()
+        data_karyawan: await ambilData_karyawan(),
+        req: req,
     })
 })
 
@@ -139,7 +140,8 @@ app.post('/karyawan/proses-insert', async (req,res)=>{
         let proses_simpan = await insert_karyawan(req)
         console.log(proses_simpan)
         if (proses_simpan.affectedRows) {
-            res.redirect('/karyawan')
+            let msg = `Berhasil menambahkan karyawan baru ${req.body.add_nama}`
+            res.redirect(`/karyawan?notif=${msg}`)
         }
     }
     catch (error) {

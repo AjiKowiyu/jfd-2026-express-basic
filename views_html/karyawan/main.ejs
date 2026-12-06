@@ -40,6 +40,9 @@
                         onclick="return confirm('Yakin ingin hapus permanen karyawan <%= data_karyawan[i].nama %> ?')">
                         <button>Hapus</button>
                     </a>
+                    <a href="/karyawan/edit/<%= data_karyawan[i].id %>">
+                        <button>Edit</button>
+                    </a>
                 </td>
             </tr>
         <% } %>

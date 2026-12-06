@@ -103,4 +103,26 @@ module.exports =
     },
 
 
+    proses_update: async (req,res)=>{
+        // menangkap semua inputan yg dikirim dari browser/frontend
+        // req.body
+        try {
+            // validasi manual dari sini
+            if (!req.body.add_nama) {
+                return res.send('nama wajib diisi')
+            }
+            let proses_update = await m_karyawan.update_karyawan(req)
+            console.log(proses_update)
+            if (proses_update.affectedRows) {
+                let msg = `Berhasil edit data karyawan ${req.body.add_nama}`
+                res.redirect(`/karyawan?notif=${msg}`)
+            }
+        }
+        catch (error) {
+            console.log(error)
+            res.send('500, Internal Server Error')
+        }
+    },
+
+
 }

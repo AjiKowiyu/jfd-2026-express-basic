@@ -57,7 +57,31 @@ module.exports =
             [id_kry]
         )
         return eksekusi(syntaxSQL)
-    }
+    },
+
+
+
+    update_karyawan: function (req) {
+        let dataUpdate = {
+            // nama kolom sql: nama form di html
+            nama            : req.body.add_nama,
+            nik             : req.body.add_nik,
+            gender          : req.body.add_gender,
+            tanggal_lahir   : req.body.add_tanggal_lahir,
+            alamat          : req.body.add_alamat,
+            jabatan_id      : req.body.add_jabatan,
+            section_id      : req.body.add_departemen,
+            agama_id        : req.body.add_agama,
+        }
+
+        let idKaryawan = req.params.id_kry
+
+        let syntaxSQL = mysql.format(
+            `UPDATE karyawan SET ? WHERE id = ?`,
+            [dataUpdate, idKaryawan]
+        )
+        return eksekusi(syntaxSQL)
+    },
 
 
 

@@ -2,13 +2,8 @@ const express = require('express');
 const app = express()
 const port = 3000
 
-let m_karyawan      = require('./models/m_karyawan')
-let m_jabatan       = require('./models/m_jabatan')
-let m_departemen    = require('./models/m_departemen')
-let m_agama         = require('./models/m_agama')
-
-let c_beranda       = require('./controllers/c_beranda')
-let c_karyawan      = require('./controllers/c_karyawan')
+let c_beranda   = require('./controllers/c_beranda')
+let c_karyawan  = require('./controllers/c_karyawan')
 
 app.set('view engine', 'ejs')       //setting penggunaan template engine untuk express
 app.set('views', './views_html')    //setting penggunaan folder untuk menyimpan file .ejs
